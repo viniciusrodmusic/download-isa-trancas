@@ -1,32 +1,46 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ISA Tranças — Baixe o App</title>
-  <meta name="description" content="Agende seus serviços de tranças com praticidade, estilo e elegância. Baixe o app ISA Tranças para Android agora." />
+  <meta name="description"
+    content="Agende seus serviços de tranças com praticidade, estilo e elegância. Baixe o app ISA Tranças para Android agora." />
   <link rel="icon" href="logo-sem-fundo.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap"
+    rel="stylesheet" />
   <style>
     /* ── Tokens ──────────────────────────────────────────────── */
     :root {
-      --blush:      #f5cee0;
-      --rose:       #e8a5c4;
-      --deep-wine:  #512E3E;
-      --wine-mid:   #7a3f58;
+      --blush: #f5cee0;
+      --rose: #e8a5c4;
+      --deep-wine: #512E3E;
+      --wine-mid: #7a3f58;
       --wine-light: #9c5472;
-      --bg-dark:    #0f0810;
-      --bg-card:    #1a0d14;
+      --bg-dark: #0f0810;
+      --bg-card: #1a0d14;
       --text-light: #fdf0f5;
       --text-muted: #c9a8b8;
-      --glow-pink:  rgba(245,206,224,0.35);
-      --glow-wine:  rgba(81,46,62,0.6);
+      --glow-pink: rgba(245, 206, 224, 0.35);
+      --glow-wine: rgba(81, 46, 62, 0.6);
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Inter', sans-serif;
       background-color: var(--bg-dark);
@@ -37,232 +51,435 @@
 
     /* ── Ambient blobs ──────────────────────────────────────── */
     .blob-top {
-      position: fixed; top: -200px; left: -200px;
-      width: 600px; height: 600px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(245,206,224,0.18) 0%, transparent 70%);
+      position: fixed;
+      top: -200px;
+      left: -200px;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 206, 224, 0.18) 0%, transparent 70%);
       animation: floatBlob 12s ease-in-out infinite alternate;
-      pointer-events: none; z-index: 0;
+      pointer-events: none;
+      z-index: 0;
     }
+
     .blob-bottom {
-      position: fixed; bottom: -250px; right: -200px;
-      width: 700px; height: 700px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(81,46,62,0.45) 0%, transparent 70%);
+      position: fixed;
+      bottom: -250px;
+      right: -200px;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(81, 46, 62, 0.45) 0%, transparent 70%);
       animation: floatBlob 15s ease-in-out infinite alternate-reverse;
-      pointer-events: none; z-index: 0;
+      pointer-events: none;
+      z-index: 0;
     }
+
     @keyframes floatBlob {
-      from { transform: translate(0,0) scale(1); }
-      to   { transform: translate(40px,30px) scale(1.08); }
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+
+      to {
+        transform: translate(40px, 30px) scale(1.08);
+      }
     }
 
     /* ── Particles ──────────────────────────────────────────── */
-    .particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
     .particle {
       position: absolute;
-      width: 4px; height: 4px; border-radius: 50%;
-      background: var(--blush); opacity: 0;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--blush);
+      opacity: 0;
       bottom: -10px;
       animation: rise 6s ease-in infinite;
     }
+
     @keyframes rise {
-      0%   { transform: translateY(0)      scale(0.5); opacity: 0; }
-      10%  { opacity: 0.7; }
-      90%  { opacity: 0.2; }
-      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+      0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.7;
+      }
+
+      90% {
+        opacity: 0.2;
+      }
+
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
     }
 
     /* ── Layout ─────────────────────────────────────────────── */
     main {
-      position: relative; min-height: 100vh;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      padding: 2rem 1rem 4rem; overflow: hidden;
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem 4rem;
+      overflow: hidden;
     }
 
     /* ── Card ───────────────────────────────────────────────── */
     .card {
-      position: relative; z-index: 1;
-      width: 100%; max-width: 480px;
-      background: linear-gradient(145deg, rgba(26,13,20,0.95) 0%, rgba(20,10,16,0.98) 100%);
-      border: 1px solid rgba(245,206,224,0.18);
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(145deg, rgba(26, 13, 20, 0.95) 0%, rgba(20, 10, 16, 0.98) 100%);
+      border: 1px solid rgba(245, 206, 224, 0.18);
       border-radius: 28px;
       padding: 3rem 2.5rem 2.5rem;
       text-align: center;
       box-shadow:
-        0 0 60px rgba(245,206,224,0.08),
-        0 0 120px rgba(81,46,62,0.3),
-        inset 0 1px 0 rgba(245,206,224,0.12);
+        0 0 60px rgba(245, 206, 224, 0.08),
+        0 0 120px rgba(81, 46, 62, 0.3),
+        inset 0 1px 0 rgba(245, 206, 224, 0.12);
       backdrop-filter: blur(20px);
-      animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) both;
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(40px) scale(0.96); }
-      to   { opacity: 1; transform: translateY(0)    scale(1);    }
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
+
     .card-shine {
-      position: absolute; inset: 0; border-radius: 28px;
-      background: linear-gradient(135deg, rgba(245,206,224,0.07) 0%, transparent 50%, rgba(81,46,62,0.05) 100%);
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(245, 206, 224, 0.07) 0%, transparent 50%, rgba(81, 46, 62, 0.05) 100%);
       pointer-events: none;
     }
 
     /* ── Logo ───────────────────────────────────────────────── */
     .logo-wrapper {
-      position: relative; display: inline-flex;
-      justify-content: center; align-items: center;
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
       margin-bottom: 1.8rem;
     }
+
     .logo-glow {
-      position: absolute; width: 200px; height: 200px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(245,206,224,0.25) 0%, transparent 70%);
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 206, 224, 0.25) 0%, transparent 70%);
       animation: pulse 3s ease-in-out infinite;
     }
+
     @keyframes pulse {
-      0%, 100% { transform: scale(1);    opacity: 0.6; }
-      50%       { transform: scale(1.15); opacity: 1;   }
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.6;
+      }
+
+      50% {
+        transform: scale(1.15);
+        opacity: 1;
+      }
     }
+
     .logo {
-      width: 160px; height: 160px;
-      border-radius: 50%; object-fit: cover;
-      position: relative; z-index: 1;
-      filter: drop-shadow(0 0 20px rgba(245,206,224,0.4));
-      animation: logoAppear 1s cubic-bezier(0.22,1,0.36,1) 0.2s both;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 20px rgba(245, 206, 224, 0.4));
+      animation: logoAppear 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
       transition: transform 0.4s ease, filter 0.4s ease;
     }
+
     .logo:hover {
       transform: scale(1.05) rotate(2deg);
-      filter: drop-shadow(0 0 32px rgba(245,206,224,0.7));
+      filter: drop-shadow(0 0 32px rgba(245, 206, 224, 0.7));
     }
+
     @keyframes logoAppear {
-      from { opacity: 0; transform: scale(0.7) rotate(-5deg); }
-      to   { opacity: 1; transform: scale(1)   rotate(0deg);  }
+      from {
+        opacity: 0;
+        transform: scale(0.7) rotate(-5deg);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
     }
 
     /* ── Brand ──────────────────────────────────────────────── */
-    .brand-block { margin-bottom: 1.5rem; }
+    .brand-block {
+      margin-bottom: 1.5rem;
+    }
+
     .brand-sub {
       font-family: 'Inter', sans-serif;
-      font-size: 0.8rem; font-weight: 300;
-      letter-spacing: 0.25em; text-transform: uppercase;
-      color: var(--text-muted); margin-bottom: 0.3rem;
+      font-size: 0.8rem;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
       animation: fadeUp 0.8s 0.3s both;
     }
+
     .brand-name {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 900;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 900;
       background: linear-gradient(135deg, #f5cee0 0%, #e8a5c4 40%, #9c5472 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text; line-height: 1.1;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
       animation: fadeUp 0.8s 0.4s both;
     }
+
     .divider {
-      display: flex; align-items: center; justify-content: center;
-      gap: 0.6rem; margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 1rem;
       animation: fadeUp 0.8s 0.5s both;
     }
+
     .divider-line {
-      flex: 1; max-width: 60px; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(245,206,224,0.4), transparent);
+      flex: 1;
+      max-width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245, 206, 224, 0.4), transparent);
     }
-    .divider-diamond { color: var(--rose); font-size: 0.6rem; opacity: 0.8; }
+
+    .divider-diamond {
+      color: var(--rose);
+      font-size: 0.6rem;
+      opacity: 0.8;
+    }
 
     /* ── Description ────────────────────────────────────────── */
     .description {
-      font-size: 0.95rem; line-height: 1.7;
-      color: var(--text-muted); margin-bottom: 1.6rem;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin-bottom: 1.6rem;
       animation: fadeUp 0.8s 0.55s both;
     }
 
     /* ── Download Button ────────────────────────────────────── */
     .download-btn {
-      position: relative; width: 100%;
-      display: flex; align-items: center; justify-content: center;
-      gap: 0.75rem; padding: 1.1rem 2rem;
-      border: none; border-radius: 16px;
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.1rem 2rem;
+      border: none;
+      border-radius: 16px;
       font-family: 'Inter', sans-serif;
-      font-size: 1.05rem; font-weight: 600; letter-spacing: 0.03em;
-      cursor: pointer; overflow: hidden;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      overflow: hidden;
       background: linear-gradient(135deg, #9c5472 0%, #7a3f58 40%, #512E3E 100%);
       color: #fdf0f5;
-      box-shadow: 0 4px 24px rgba(81,46,62,0.5), 0 1px 0 rgba(245,206,224,0.2) inset;
+      box-shadow: 0 4px 24px rgba(81, 46, 62, 0.5), 0 1px 0 rgba(245, 206, 224, 0.2) inset;
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s;
-      animation: fadeUp 0.8s 0.7s both; margin-bottom: 1rem;
+      animation: fadeUp 0.8s 0.7s both;
+      margin-bottom: 1rem;
     }
+
     .download-btn::before {
-      content: ''; position: absolute; inset: 0;
+      content: '';
+      position: absolute;
+      inset: 0;
       background: linear-gradient(135deg, #f5cee0 0%, #e8a5c4 50%, #9c5472 100%);
-      opacity: 0; transition: opacity 0.35s ease;
+      opacity: 0;
+      transition: opacity 0.35s ease;
     }
-    .download-btn:hover:not(:disabled)::before { opacity: 1; }
+
+    .download-btn:hover:not(:disabled)::before {
+      opacity: 1;
+    }
+
     .download-btn:hover:not(:disabled) .btn-text,
-    .download-btn:hover:not(:disabled) .btn-icon { color: #3a1f2b; }
+    .download-btn:hover:not(:disabled) .btn-icon {
+      color: #3a1f2b;
+    }
+
     .download-btn:hover:not(:disabled) {
       transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 10px 36px rgba(245,206,224,0.35), 0 1px 0 rgba(245,206,224,0.4) inset;
+      box-shadow: 0 10px 36px rgba(245, 206, 224, 0.35), 0 1px 0 rgba(245, 206, 224, 0.4) inset;
     }
-    .download-btn:active:not(:disabled) { transform: translateY(0) scale(0.98); }
-    .download-btn.loading { opacity: 0.85; cursor: wait; }
-    .download-btn.done { background: linear-gradient(135deg, #5a3f5c 0%, #3a2440 100%); }
+
+    .download-btn:active:not(:disabled) {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .download-btn.loading {
+      opacity: 0.85;
+      cursor: wait;
+    }
+
+    .download-btn.done {
+      background: linear-gradient(135deg, #5a3f5c 0%, #3a2440 100%);
+    }
 
     .btn-icon {
-      position: relative; z-index: 1;
-      font-size: 1.2rem; width: 1.4rem; text-align: center;
+      position: relative;
+      z-index: 1;
+      font-size: 1.2rem;
+      width: 1.4rem;
+      text-align: center;
       transition: color 0.3s;
     }
-    .btn-text { position: relative; z-index: 1; transition: color 0.3s; }
+
+    .btn-text {
+      position: relative;
+      z-index: 1;
+      transition: color 0.3s;
+    }
 
     .spinner {
-      position: relative; z-index: 1;
-      width: 18px; height: 18px;
-      border: 2px solid rgba(245,206,224,0.3);
-      border-top-color: #f5cee0; border-radius: 50%;
-      animation: spin 0.7s linear infinite; display: none;
+      position: relative;
+      z-index: 1;
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(245, 206, 224, 0.3);
+      border-top-color: #f5cee0;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
 
     /* ── Badge ──────────────────────────────────────────────── */
     .badge {
-      display: flex; align-items: center; justify-content: center;
-      gap: 0.4rem; font-size: 0.8rem; color: var(--text-muted);
-      margin-bottom: 1.8rem; animation: fadeUp 0.8s 0.8s both;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+      animation: fadeUp 0.8s 0.8s both;
     }
 
     /* ── Install hint ───────────────────────────────────────── */
     .hint {
       text-align: left;
-      border: 1px solid rgba(245,206,224,0.12); border-radius: 14px;
+      border: 1px solid rgba(245, 206, 224, 0.12);
+      border-radius: 14px;
       padding: 0.8rem 1.2rem;
-      background: rgba(245,206,224,0.04);
-      animation: fadeUp 0.8s 0.85s both; cursor: pointer;
+      background: rgba(245, 206, 224, 0.04);
+      animation: fadeUp 0.8s 0.85s both;
+      cursor: pointer;
     }
-    .hint[open] { padding-bottom: 1.2rem; }
+
+    .hint[open] {
+      padding-bottom: 1.2rem;
+    }
+
     .hint summary {
-      font-size: 0.85rem; font-weight: 500; color: var(--rose);
-      list-style: none; outline: none; user-select: none;
-      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--rose);
+      list-style: none;
+      outline: none;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
-    .hint summary::-webkit-details-marker { display: none; }
-    .hint summary::before { content: '▸'; transition: transform 0.25s; }
-    .hint[open] summary::before { transform: rotate(90deg); }
+
+    .hint summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .hint summary::before {
+      content: '▸';
+      transition: transform 0.25s;
+    }
+
+    .hint[open] summary::before {
+      transform: rotate(90deg);
+    }
+
     .hint ol {
-      margin-top: 1rem; padding-left: 1.3rem;
-      display: flex; flex-direction: column; gap: 0.55rem;
+      margin-top: 1rem;
+      padding-left: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
     }
-    .hint ol li { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
-    .hint ol strong { color: var(--blush); }
+
+    .hint ol li {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .hint ol strong {
+      color: var(--blush);
+    }
 
     /* ── Footer ─────────────────────────────────────────────── */
     footer {
-      margin-top: 2.5rem; font-size: 0.78rem;
-      color: rgba(201,168,184,0.5); text-align: center;
-      animation: fadeUp 0.8s 1s both; position: relative; z-index: 1;
+      margin-top: 2.5rem;
+      font-size: 0.78rem;
+      color: rgba(201, 168, 184, 0.5);
+      text-align: center;
+      animation: fadeUp 0.8s 1s both;
+      position: relative;
+      z-index: 1;
     }
 
     /* ── Responsive ─────────────────────────────────────────── */
     @media (max-width: 480px) {
-      .card { padding: 2.4rem 1.5rem 2rem; }
+      .card {
+        padding: 2.4rem 1.5rem 2rem;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <!-- Ambient blobs -->
@@ -301,11 +518,7 @@
       </p>
 
       <!-- Download button -->
-      <button
-        id="btn-download-apk"
-        class="download-btn"
-        aria-label="Baixar APK do aplicativo ISA Tranças"
-      >
+      <button id="btn-download-apk" class="download-btn" aria-label="Baixar APK do aplicativo ISA Tranças">
         <span class="btn-icon" id="btn-icon">↓</span>
         <span class="btn-text" id="btn-text">Baixar App (APK)</span>
         <span class="spinner" id="spinner" aria-hidden="true"></span>
@@ -337,7 +550,7 @@
   </main>
 
   <script>
-    const APK_URL = 'https://expo.dev/artifacts/eas/Le-9-RARI5ZPo-svgxZ0TL7aI8viMgIxs83Si0CcX_c.apk';
+    const APK_URL = 'https://expo.dev/artifacts/eas/bViR4qBBPcwRTN2DbCAr7j5cALnJ7iSADADwG_f8RH0.apk';
 
     // Footer year
     document.getElementById('footer-year').textContent =
@@ -355,10 +568,10 @@
     }
 
     // Download button
-    const btn      = document.getElementById('btn-download-apk');
-    const icon     = document.getElementById('btn-icon');
-    const text     = document.getElementById('btn-text');
-    const spinner  = document.getElementById('spinner');
+    const btn = document.getElementById('btn-download-apk');
+    const icon = document.getElementById('btn-icon');
+    const text = document.getElementById('btn-text');
+    const spinner = document.getElementById('spinner');
 
     btn.addEventListener('click', () => {
       if (btn.disabled) return;
@@ -381,4 +594,5 @@
     });
   </script>
 </body>
+
 </html>
