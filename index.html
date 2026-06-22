@@ -390,6 +390,38 @@
       }
     }
 
+    /* ── Update Label ───────────────────────────────────────── */
+    .update-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(218, 165, 32, 0.15) 100%);
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #FFD700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.2rem;
+      animation: zoomInOut 1.5s ease-in-out infinite;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+    }
+
+    .update-label span {
+      font-size: 0.9rem;
+    }
+
+    @keyframes zoomInOut {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
     /* ── Badge ──────────────────────────────────────────────── */
     .badge {
       display: flex;
@@ -500,6 +532,11 @@
         <img src="logo-sem-fundo-dois.png" alt="Logo ISA Tranças" class="logo" width="160" height="160" />
       </div>
 
+      <!-- Update Label -->
+      <div class="update-label" id="update-label" style="display: none;">
+        <span>✨</span> Atualização Disponível: 22.06.2026 <span>✨</span>
+      </div>
+
       <!-- Brand -->
       <div class="brand-block">
         <p class="brand-sub">Bem-vinda ao</p>
@@ -592,6 +629,13 @@
         window.location.href = APK_URL;
       }, 1200);
     });
+
+    // Exibir rótulo de atualização apenas por 1 mês (até 22/07/2026)
+    const updateLabel = document.getElementById('update-label');
+    const expirationDate = new Date('2026-07-23T00:00:00');
+    if (new Date() < expirationDate) {
+      updateLabel.style.display = 'inline-flex';
+    }
   </script>
 </body>
 
